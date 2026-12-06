@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HSA – Logiciels SaaS et produits digitaux pour l’Afrique francophone</title>
+<meta name="description" content="HSA crée des logiciels en ligne (SaaS) et vend des produits digitaux pour les entrepreneurs et les étudiants d’Afrique francophone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F6FB; --surface:#FFFFFF; --ink:#1B1A4A; --muted:#55557A; --line:#D9DCEB;
+  --accent:#F2B01E; --on-accent:#1B1A4A; --brand:#2B2894; --on-brand:#FFFFFF;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#12112E; --surface:#1B1A44; --ink:#EEF0FA; --muted:#A9ABCB; --line:#34336A;
+    --accent:#F2B01E; --on-accent:#14123A; --brand:#F2B01E; --on-brand:#14123A;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12112E; --surface:#1B1A44; --ink:#EEF0FA; --muted:#A9ABCB; --line:#34336A;
+  --accent:#F2B01E; --on-accent:#14123A; --brand:#F2B01E; --on-brand:#14123A; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;line-height:1.08;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font:800 24px "Bricolage Grotesque",sans-serif;text-decoration:none;letter-spacing:-.03em}
+.logo span{display:inline-block;width:10px;height:10px;background:var(--accent);border-radius:50%;margin-left:3px}
+.nav nav{display:flex;gap:18px;font-size:15px;font-weight:500}
+.nav nav a{text-decoration:none;color:var(--muted)}
+.nav nav a:hover{color:var(--ink)}
+@media(max-width:560px){.nav nav a:not(.keep){display:none}}
+.btn{display:inline-block;padding:14px 22px;border-radius:10px;font-weight:600;text-decoration:none;font-size:16px;border:2px solid transparent;cursor:pointer}
+.btn.main{background:var(--accent);color:var(--on-accent)}
+.btn.main:hover{filter:brightness(1.07)}
+.btn.line{border-color:var(--ink);color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:var(--bg)}
+
+/* Hero */
+.hero{padding:56px 0 64px}
+.hero-grid{display:grid;gap:40px;align-items:center}
+@media(min-width:860px){.hero-grid{grid-template-columns:1.15fr .85fr}}
+.hero h1{font-size:clamp(38px,7vw,68px);font-weight:800}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:34em;margin:22px 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.mock{background:var(--brand);color:var(--on-brand);border-radius:16px;padding:0;overflow:hidden;box-shadow:0 18px 40px -18px rgba(27,26,74,.55)}
+.mock .bar{display:flex;gap:6px;padding:12px 14px;background:rgba(0,0,0,.18)}
+.mock .bar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.45)}
+.mock ul{list-style:none;margin:0;padding:8px 18px 18px}
+.mock li{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.2);font-weight:500}
+.mock li:last-child{border:0}
+.mock li small{opacity:.75;font-weight:400;white-space:nowrap}
+.mock h3{font-size:15px;padding:14px 18px 0;opacity:.85;font-weight:500;font-family:"Instrument Sans",sans-serif;letter-spacing:0}
+
+/* Sections */
+section{padding:64px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(28px,4.6vw,42px);font-weight:700;max-width:18em}
+section .intro{color:var(--muted);max-width:36em;margin:14px 0 36px}
+
+/* SaaS list */
+.rows{border-top:2px solid var(--ink)}
+.row{display:grid;gap:6px 24px;padding:22px 0;border-bottom:1px solid var(--line)}
+@media(min-width:760px){.row{grid-template-columns:210px 1fr auto;align-items:baseline}}
+.row h3{font-size:24px;font-weight:700}
+.row p{margin:0;color:var(--muted)}
+.tag{display:inline-block;font-size:14px;font-weight:600;padding:4px 12px;border-radius:99px;background:var(--accent);color:var(--on-accent);white-space:nowrap}
+.tag.soon{background:transparent;border:1.5px solid var(--line);color:var(--muted)}
+
+/* Digital products: real sequences => numbered durations */
+.prod{display:grid;gap:18px}
+@media(min-width:760px){.prod{grid-template-columns:repeat(3,1fr)}}
+.p{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.p .days{font:800 44px/1 "Bricolage Grotesque",sans-serif;color:var(--brand)}
+.p h3{font-size:21px;font-weight:700}
+.p p{margin:0;color:var(--muted);font-size:16px}
+.p a{margin-top:auto;padding-top:12px;font-weight:600}
+
+/* About */
+.about{display:grid;gap:28px}
+@media(min-width:860px){.about{grid-template-columns:1fr 1fr}}
+.about p{margin:0 0 14px;max-width:34em}
+.facts{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.facts li{padding:16px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
+.facts li span:first-child{color:var(--muted)}
+.facts li span:last-child{font-weight:600;text-align:right}
+
+/* Contact */
+.contact{background:var(--brand);color:var(--on-brand);border-radius:20px;padding:40px 26px;margin:0 0 64px}
+.contact h2{max-width:14em}
+.contact p{margin:14px 0 26px;opacity:.9;max-width:32em}
+.contact .btn.main{background:var(--accent);color:var(--on-accent)}
+.contact .btn.line{border-color:var(--on-brand);color:var(--on-brand)}
+.contact .btn.line:hover{background:var(--on-brand);color:var(--brand)}
+footer{padding:0 0 40px;color:var(--muted);font-size:15px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="logo" href="#haut" aria-label="HSA, accueil">HSA<span></span></a>
+    <nav aria-label="Navigation principale">
+      <a href="#logiciels">Logiciels</a>
+      <a href="#produits">Produits digitaux</a>
+      <a href="#apropos">À propos</a>
+      <a class="keep" href="#contact"><strong>Contact</strong></a>
+    </nav>
+  </div>
+</header>
+
+<main id="haut">
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <h1>Des logiciels et des guides qui font avancer votre activité.</h1>
+        <p class="lead">HSA est une entreprise basée à Abidjan. Nous créons des applications en ligne (SaaS) et nous vendons des produits digitaux pour les entrepreneurs, les commerçants et les étudiants d’Afrique francophone.</p>
+        <div class="cta">
+          <a class="btn main" href="#logiciels">Voir nos logiciels</a>
+          <a class="btn line" href="#produits">Voir les produits digitaux</a>
+        </div>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <h3>Ce que HSA propose</h3>
+        <ul>
+          <li><span>Pronostics de football</span><small>HSA PREDIC BOT</small></li>
+          <li><span>Guides PDF pratiques</span><small>Produits digitaux</small></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <section id="logiciels">
+    <div class="wrap">
+      <h2>Notre logiciel en ligne</h2>
+      <p class="intro">Une application simple, faite pour le téléphone d’abord.</p>
+      <div class="rows">
+        <div class="row">
+          <h3>HSA PREDIC BOT</h3>
+          <p>Un bot de pronostics qui calcule les scores exacts de la mi-temps avec la méthode de Poisson, à partir des cotes.</p>
+          <span class="tag">Disponible</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="produits">
+    <div class="wrap">
+      <h2>Des produits digitaux pour passer à l’action</h2>
+      <p class="intro">Des guides en PDF, clairs et pratiques. Vous les recevez et vous les commandez directement par WhatsApp.</p>
+      <div class="prod">
+        <article class="p">
+          <div class="days">7 jours</div>
+          <h3>Vendre sur WhatsApp</h3>
+          <p>Un plan jour par jour pour trouver vos premiers clients avec WhatsApp Business. Pour les petits commerçants.</p>
+          <a href="#contact">Commander ce guide</a>
+        </article>
+        <article class="p">
+          <div class="days">21 jours</div>
+          <h3>Sortir de la mentalité de pauvreté</h3>
+          <p>Un parcours de trois semaines pour changer sa façon de penser l’argent et construire une mentalité d’abondance.</p>
+          <a href="#contact">Commander ce guide</a>
+        </article>
+        <article class="p">
+          <div class="days">PDF</div>
+          <h3>Mentalité de champion</h3>
+          <p>Le guide du mental pour réussir dans n’importe quel sport, de l’entraînement jusqu’à la compétition.</p>
+          <a href="#contact">Commander ce guide</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="apropos">
+    <div class="wrap about">
+      <div>
+        <h2>Fait à Abidjan, pour l’Afrique francophone</h2>
+        <p style="margin-top:20px">HSA est née d’une idée simple : les outils numériques doivent être faciles à utiliser, abordables et écrits dans notre langue.</p>
+        <p>Nous construisons des applications web et mobiles, des bots WhatsApp et Telegram, et nous publions des contenus qui aident les gens à gagner leur vie.</p>
+      </div>
+      <ul class="facts">
+        <li><span>Ville</span><span>Abidjan, Côte d’Ivoire</span></li>
+        <li><span>Ce que nous faisons</span><span>SaaS et produits digitaux</span></li>
+        <li><span>Langue</span><span>Français</span></li>
+        <li><span>Commandes</span><span>Par WhatsApp</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="contact" id="contact">
+      <h2>Parlons de votre projet</h2>
+      <p>Vous voulez commander un guide, tester un logiciel ou faire créer votre propre application ? Écrivez-nous sur WhatsApp, nous répondons vite.</p>
+      <div class="cta">
+        <!-- Remplace XXXXXXXXXX par ton numéro, avec l’indicatif 225 -->
+        <a class="btn main" href="https://wa.me/225XXXXXXXXXX?text=Bonjour%20HSA%2C%20je%20voudrais%20des%20informations.">Écrire sur WhatsApp</a>
+        <a class="btn line" href="https://github.com/hassanoft" rel="noopener">Voir le GitHub</a>
+      </div>
+    </div>
+    <footer>
+      <span>© 2026 HSA, Abidjan</span>
+      <span>Logiciels et produits digitaux</span>
+    </footer>
+  </div>
+</main>
+
+</body>
+</html>
